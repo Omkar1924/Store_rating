@@ -13,7 +13,7 @@ const AdminUserDetail = () => {
   useEffect(() => {
     const fetchUserDetail = async () => {
       try {
-        const response = await axios.get(`http://localhost:5000/api/admin/users/${id}`, {
+        const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/admin/users/${id}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         setUser(response.data);

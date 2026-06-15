@@ -37,7 +37,7 @@ const AdminUsers = () => {
         if (!params[key]) delete params[key];
       });
 
-      const response = await axios.get('http://localhost:5000/api/admin/users', {
+      const response = await axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/admin/users', {
         headers: { Authorization: `Bearer ${token}` },
         params,
       });

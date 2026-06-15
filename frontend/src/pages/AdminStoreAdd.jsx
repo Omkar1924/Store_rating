@@ -23,7 +23,7 @@ const AdminStoreAdd = () => {
   useEffect(() => {
     const fetchOwners = async () => {
       try {
-        const response = await axios.get('http://localhost:5000/api/admin/users', {
+        const response = await axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/admin/users', {
           headers: { Authorization: `Bearer ${token}` },
           params: { role: 'store_owner' },
         });
@@ -74,7 +74,7 @@ const AdminStoreAdd = () => {
     };
 
     try {
-      const response = await axios.post('http://localhost:5000/api/admin/stores', payload, {
+      const response = await axios.post((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/admin/stores', payload, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setSuccessMsg(response.data.message);

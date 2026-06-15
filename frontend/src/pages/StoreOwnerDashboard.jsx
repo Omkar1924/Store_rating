@@ -21,7 +21,7 @@ const StoreOwnerDashboard = () => {
   const fetchDashboardData = async () => {
     setLoading(true);
     try {
-      const response = await axios.get('http://localhost:5000/api/owner/dashboard', {
+      const response = await axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/owner/dashboard', {
         headers: { Authorization: `Bearer ${token}` },
         params: {
           sortBy: sort.sortBy,

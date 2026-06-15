@@ -23,7 +23,7 @@ const NormalUserStores = () => {
   const fetchStores = async () => {
     setLoading(true);
     try {
-      const response = await axios.get('http://localhost:5000/api/stores', {
+      const response = await axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/stores', {
         headers: { Authorization: `Bearer ${token}` },
         params: {
           sortBy: sort.sortBy,
@@ -77,8 +77,8 @@ const NormalUserStores = () => {
     try {
       const hasPreviousRating = store.my_rating > 0;
       const url = hasPreviousRating
-        ? `http://localhost:5000/api/ratings/${store.id}`
-        : 'http://localhost:5000/api/ratings';
+        ? `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/ratings/${store.id}`
+        : (import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/ratings';
 
       const method = hasPreviousRating ? 'put' : 'post';
       const payload = hasPreviousRating
